@@ -5,11 +5,27 @@ import { useTranslation } from 'react-i18next';
 import { Modal, Pressable, ScrollView, StyleSheet } from 'react-native';
 import { Button, SizableText, View, XStack, YStack } from 'tamagui';
 import { useTransactionSummaries } from '@/src/finance/hook/useTransactionSummaries';
-import { getVisibleSummaryMonthCount } from './summaryMonthVisibility';
 
 interface MonthMeta {
 	monthNumber: number; // 0-indexed for calculation (0 = Jan, 11 = Dec)
 	translationKey: string; // Key used for i18n
+}
+
+// Function to determine what months are shown
+export function getVisibleSummaryMonthCount(
+	selectedYear: number,
+	currentYear: number,
+	currentMonth: number,
+): number {
+	if (selectedYear < currentYear) {
+		return 12;
+	}
+
+	if (selectedYear > currentYear) {
+		return 0;
+	}
+
+	return currentMonth + 1;
 }
 
 export default function YearsScreen() {
