@@ -1,10 +1,11 @@
 import { Calendar, ChevronDown } from '@tamagui/lucide-icons';
 import { useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal, Pressable, ScrollView, StyleSheet } from 'react-native';
 import { Button, SizableText, View, XStack, YStack } from 'tamagui';
 import { useTransactionSummaries } from '@/src/finance/hook/useTransactionSummaries';
+import { getVisibleSummaryMonthCount } from './summaryMonthVisibility';
 
 interface MonthMeta {
 	monthNumber: number; // 0-indexed for calculation (0 = Jan, 11 = Dec)
@@ -15,16 +16,24 @@ export default function YearsScreen() {
 	const router = useRouter();
 	const { t } = useTranslation();
 
-	const currentYear = new Date().getFullYear();
-	const [isOpen, setIsOpen] = useState(false);
-	const [selectedYear, setSelectedYear] = useState<string>(
-		String(currentYear),
-	);
-
-	const yearNum = Number(selectedYear);
-	const currentDate = new Date();
+	const [currentDate, setCurrentDate] = useState(() => new Date());
+	const currentYear = currentDate.getFullYear();
 	const currentMonth = currentDate.getMonth();
+	const [isOpen, setIsOpen] = useState(false);
+	const [selectedYear, setSelectedYear] = useState<string | null>(null);
+
+	const yearNum = Number(selectedYear ?? currentYear);
 	const endMonth = yearNum === currentYear ? currentMonth : 11;
+
+	useEffect(() => {
+		const nextMonth = new Date(currentYear, currentMonth + 1, 1);
+		const timeoutId = setTimeout(
+			() => setCurrentDate(new Date()),
+			nextMonth.getTime() - currentDate.getTime(),
+		);
+
+		return () => clearTimeout(timeoutId);
+	}, [currentDate, currentMonth, currentYear]);
 
 	const yearlySummaries = useTransactionSummaries(
 		yearNum,
@@ -34,11 +43,10 @@ export default function YearsScreen() {
 	);
 
 	const availableYears = useMemo(() => {
-		const currentYear = new Date().getFullYear();
 		return Array.from({ length: 6 }, (_, i) =>
 			String(currentYear - i),
 		).reverse();
-	}, []);
+	}, [currentYear]);
 
 	// Define the 12 months with their index and specific translation keys
 	const monthsMeta: MonthMeta[] = useMemo(
@@ -59,14 +67,23 @@ export default function YearsScreen() {
 		[],
 	);
 
+	const visibleMonths = useMemo(
+		() =>
+			monthsMeta.slice(
+				0,
+				getVisibleSummaryMonthCount(yearNum, currentYear, currentMonth),
+			),
+		[monthsMeta, yearNum, currentYear, currentMonth],
+	);
+
 	// Split months into chunks of 3 for a 3x4 grid structure (4 rows of 3 columns)
 	const monthRows = useMemo(() => {
 		const rows = [];
-		for (let i = 0; i < monthsMeta.length; i += 3) {
-			rows.push(monthsMeta.slice(i, i + 3));
+		for (let i = 0; i < visibleMonths.length; i += 3) {
+			rows.push(visibleMonths.slice(i, i + 3));
 		}
 		return rows;
-	}, [monthsMeta]);
+	}, [visibleMonths]);
 
 	return (
 		<YStack flex={1} backgroundColor="$background">
@@ -110,7 +127,7 @@ export default function YearsScreen() {
 									<Calendar size={18} color="$primary100" />
 								</View>
 								<SizableText fontWeight="bold" size="$5">
-									{t('Year')} {selectedYear}
+									{t('Year')} {yearNum}
 								</SizableText>
 							</XStack>
 						</Button>
@@ -156,7 +173,7 @@ export default function YearsScreen() {
 									return (
 										<Button
 											key={month.monthNumber}
-											flex={1}
+											width="30%"
 											height={100}
 											backgroundColor={bgColor}
 											borderRadius="$3"
@@ -197,6 +214,12 @@ export default function YearsScreen() {
 										</Button>
 									);
 								})}
+								{row.length < 3 && (
+									<View key="empty-1" width="30%" />
+								)}
+								{row.length < 2 && (
+									<View key="empty-2" width="30%" />
+								)}
 							</XStack>
 						))}
 					</YStack>
