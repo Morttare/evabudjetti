@@ -46,6 +46,8 @@ i18next
 					'Enter correct date in the format dd.mm.yyyy',
 				'Add new': 'Add new',
 				'Category': 'Category',
+				'Category info title': 'Category guide',
+				'Category info text': 'With categories you can organize your income and expenses into different groups and see where your money is going. This makes it easier to manage your budget and track your finances. You can add, edit, and delete categories as needed. To add a category, press the + button, and to delete a category, go to settings.',
 				'Add category': 'Add category',
 				'Enter category': 'Enter category',
 				'Cancel': 'Cancel',
@@ -96,7 +98,7 @@ i18next
 				'Adjustment saved': 'Adjustment saved',
 				'Already confirmed': 'Already confirmed',
 				'Planned section title': 'Planned',
-				'Uncategorized default': 'Uncategorized',
+				'Uncategorized default': 'Other',
 
 				//ADD NEW ITEM POPUP
 				'Add a new item': 'Add a new item',
@@ -145,9 +147,9 @@ i18next
 					'Usable funds are the money left after planned expenses, available for other spending or saving during the month.',
 				'Help Homepage': 
 					'Homepage: once you have created a budget and added your account balance, the homepage shows your usable funds and account balance. You can edit the balance directly on the homepage. Remember to check your balance regularly so that the spending allowance stays up to date.\n' +
-					'Funds: record your income and expenses on the Funds page. You can edit them in the same place.\n' +
+					'Funds: record your income and expenses on the Funds page. You can edit and delete them in the same place.\n' +
 					'Budget: add planned income and expenses on the Budget page. You can edit and delete them later.\n' +
-					'Bookkeeping: view monthly income and expenses, as well as a summary of the past year.',
+					'Bookkeeping: view actual monthly income and expenses.',
 				'Close': 'Close',
 				'Future events': 'Future events',
 				'Edit Transaction': 'Edit Transaction',
@@ -262,11 +264,20 @@ i18next
 				'Months': 'Months',
 				'No expenses this month': 'No expenses this month',
 				'No income this month': 'No income this month',
-				'Uncategorized': 'Uncategorized',
+				'Uncategorized': 'Other',
 
 				// SETTINGS
 				'Language': 'Language',
 				'Timeframe': 'Timeframe',
+				'Category manager': 'Category manager',
+				'Delete category': 'Delete category',
+				'Delete category confirmation':
+					'Delete {{category}}?',
+				'Category transactions will move to Other':
+					'Transactions in this category will be moved to Other.',
+				'No categories yet': 'No categories yet',
+				'Failed to delete category': 'Failed to delete category',
+				'Deleting': 'Deleting...',
 				'Start date': 'Start date',
 				'Timeframe length': 'Timeframe length',
 				'days': 'days',
@@ -317,6 +328,8 @@ i18next
 					'Anna oikea päivämäärä muodossa pp.kk.vvvv',
 				'Add new': 'Lisää uusi',
 				'Category': 'Kategoria',
+				'Category info title': 'Ohjeet kategoroiden käyttöön',
+				'Category info text': 'Kategorioiden avulla voit jaotella tuloja ja menoja eri ryhmiin ja nähdä mihin rahaa kuluu. Tämä helpottaa budjetin hallintaa ja talouden seurantaa. Voit lisätä, muokata ja poistaa kategorioita tarpeidesi mukaan. Kategorioiden lisääminen onnistuu + -nappia painamalla, ja poistaminen tapahtuu asetuksista.',
 				'Add category': 'Lisää kategoria',
 				'Enter category': 'Kirjoita kategoria',
 				'Cancel': 'Peruuta',
@@ -365,7 +378,7 @@ i18next
 				'Adjustment saved': 'Korjaus tallennettu',
 				'Already confirmed': 'Jo kirjatut',
 				'Planned section title': 'Suunnitellut',
-				'Uncategorized default': 'muu',
+				'Uncategorized default': 'Muu',
 				
 				//ADD NEW ITEM POPUP
 				'Add a new item': 'Lisää uusi tapahtuma',
@@ -446,9 +459,9 @@ i18next
 					'Käyttövara on kuukauden suunniteltujen menojen jälkeen jäljelle jäävä raha, joka on käytettävissä muuhun kulutukseen tai säästämiseen.',
 				'Help Homepage':
 					'Kotisivu: kun olet luonut budjetin ja lisännyt tilin saldon, kotisivulla näkyvät käyttövara ja tilin saldo. Voit muokata saldoa suoraan kotisivulla. Muista tarkistaa saldo säännöllisesti, jotta käyttövara pysyy ajan tasalla.\n' +
-					'Käyttövara: merkitse tulot ja menot Käyttövara-sivulle. Voit muokata niitä samassa paikassa.\n' +
+					'Käyttövara: merkitse tulot ja menot Käyttövara-sivulle. Voit muokata ja poistaa niitä samassa paikassa.\n' +
 					'Budjetti: lisää suunnitellut tulot ja menot Budjetti-sivulle. Voit muokata ja poistaa niitä myöhemmin.\n' +
-					'Kirjanpito: näet kuukausittaiset tulot ja menot sekä yhteenvedon kuluneesta vuodesta.',
+					'Kirjanpito: näet toteutuneet, kuukausittaiset tulot ja menot.',
 				'Close': 'Sulje',
 				'CLOSE': 'SULJE',
 				'SAVE': 'TALLENNA',
@@ -462,6 +475,8 @@ i18next
 				'Year view': 'Vuosinäkymä',
 				'No income records': 'Ei näytettäviä tuloja',
 				'No expense records': 'Ei näytettäviä menoja',
+				'No income planned': 'Ei suunniteltuja tuloja',
+				'No expenses planned': 'Ei suunniteltuja menoja',
 
 				// FUNDS
 				'Daily situation': 'Päivän rahatilanne',
@@ -543,13 +558,22 @@ i18next
 				'Planned': 'Suunniteltu',
 				'No expenses this month': 'Ei menoja tässä kuussa',
 				'No income this month': 'Ei tuloja tässä kuussa',
-				'Uncategorized': 'Ei määritelty',
+				'Uncategorized': 'Muu',
 				'Planned Incomes': 'Suunnitellut Tulot',
 				'Planned Expenses': 'Suunnitellut Menot',
 
 				// SETTINGS
 				'Language': 'Kieli',
 				'Timeframe': 'Jakso',
+				'Category manager': 'Kategorioiden hallinta',
+				'Delete category': 'Poista kategoria',
+				'Delete category confirmation':
+					'Poista {{category}}?',
+				'Category transactions will move to Other':
+					'Tämän kategorian tapahtumat siirretään Muu-kategoriaan.',
+				'No categories yet': 'Ei kategorioita',
+				'Failed to delete category': 'Kategorian poistaminen epäonnistui',
+				'Deleting': 'Poistetaan...',
 				'Start date': 'Jakson alku',
 				'Timeframe length': 'Jakson pituus',
 				'days': 'päivää',

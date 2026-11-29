@@ -37,12 +37,9 @@ export function calculateBalanceDatasForMonths(
 	endMonth: MonthInstance,
 ): AccountBalanceMonthData[] {
 	const monthyBalances: AccountBalanceMonthData[] = [];
-
-	const reconciliationsByDateKey = new Map<string, BalanceReconciliation>();
-	for (const reconciliation of relevantBalanceReconciliations) {
-		const dateKey = dateToDateKey(reconciliation.date);
-		reconciliationsByDateKey.set(dateKey, reconciliation);
-	}
+	const reconciliationsByDateKey = indexReconciliationsByDate(
+		relevantBalanceReconciliations,
+	);
 
 	let currentBalance = startBalance;
 
@@ -75,7 +72,7 @@ export function calculateBalanceDatasForMonths(
 			day++;
 		}
 
-		// The occurrences should be sorted by date
+		// Callers provide occurrences sorted by date within the month.
 		const occurrences = occurrencesData?.transactionOccurrences ?? [];
 		let occurrenceIndex = 0;
 
@@ -100,11 +97,8 @@ export function calculateBalanceDatasForMonths(
 				occurrences[occurrenceIndex].date.getDate() <= day
 			) {
 				const occurrence = occurrences[occurrenceIndex];
-				// Occurrences at or before the reconciliation time are already included in the reconciled amount
-				if (
-					reconciliationForDay === undefined ||
-					occurrence.date > reconciliationForDay.date
-				) {
+				// A reconciliation is the final balance for its day, so it includes every occurrence that day.
+				if (reconciliationForDay === undefined) {
 					currentBalance += getSignedOccurrenceAmount(occurrence);
 				}
 				occurrenceIndex++;
@@ -129,6 +123,19 @@ export function calculateBalanceDatasForMonths(
 	return monthyBalances;
 }
 
+function indexReconciliationsByDate(
+	reconciliations: BalanceReconciliation[],
+): Map<string, BalanceReconciliation> {
+	const reconciliationsByDateKey = new Map<string, BalanceReconciliation>();
+	for (const reconciliation of reconciliations) {
+		reconciliationsByDateKey.set(
+			dateToDateKey(reconciliation.date),
+			reconciliation,
+		);
+	}
+	return reconciliationsByDateKey;
+}
+
 /**
  * Calculates the starting balance for a given month based on transaction occurrences and a starting reconciliation.
  *
@@ -147,6 +154,9 @@ export function calculateStartingBalanceForMonth(
 	targetMonth: MonthInstance,
 ): number {
 	let currentBalance = startingReconciliation.amount;
+	const startingReconciliationDateKey = dateToDateKey(
+		startingReconciliation.date,
+	);
 
 	const startMonth = startingReconciliation.date.getMonth();
 	const startYear = startingReconciliation.date.getFullYear();
@@ -172,10 +182,9 @@ export function calculateStartingBalanceForMonth(
 		// The occurrences should be sorted by date
 		for (const occurrence of occurrencesData.transactionOccurrences) {
 			if (
-				occurrence.date.getTime() <=
-				startingReconciliation.date.getTime()
+				dateToDateKey(occurrence.date) <= startingReconciliationDateKey
 			) {
-				// Skip occurrences that happen before or at the starting reconciliation, since they are already included in the reconciliation amount
+				// The end-of-day reconciliation already includes all occurrences on or before its date.
 				continue;
 			}
 			currentBalance += getSignedOccurrenceAmount(occurrence);

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Modal, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
 import { Button, SizableText, View, XStack, YStack } from 'tamagui';
 import { usePlannedTransactions } from '@/src/finance/hook/usePlannedTransactions';
-import { getTransactionOccurrenceCount } from '@/src/finance/logic/util';
+import { getMonthlyOccurrenceEstimate } from '@/src/finance/logic/util';
 
 interface MonthMeta {
 	monthNumber: number; // 0-indexed for calculation (0 = Jan, 11 = Dec)
@@ -59,19 +59,21 @@ export default function YearsScreen() {
 
 	return (
 		<YStack flex={1} backgroundColor="$background">
-			<ScrollView contentInsetAdjustmentBehavior="never">
-				<YStack padding="$4" gap="$4">
-					<Button
-						backgroundColor="$primary200"
-						borderRadius={40}
-						height={60}
-						onPress={() => router.push('/budget_wizard')}
-					>
-						<SizableText fontWeight="bold" color="$white">
-							{t('Edit Budget')}
-						</SizableText>
-					</Button>
+			<SizableText
+				width="100%"
+				paddingHorizontal="$4"
+				paddingTop="$3"
+				size="$9"
+				lineHeight="$11"
+				fontWeight="bold"
+				color="$primary100"
+				textAlign="center"
+			>
+				{t('Budget')}
+			</SizableText>
 
+			<ScrollView contentInsetAdjustmentBehavior="never">
+				<YStack padding="$4" gap="$3">
 					{/* Centered Year Dropdown Trigger Button */}
 					<XStack justifyContent="center" width="100%">
 						<Button
@@ -116,7 +118,7 @@ export default function YearsScreen() {
 									let monthlyPlannedCashFlow = 0;
 									for (const txn of plannedTransactions) {
 										const count =
-											getTransactionOccurrenceCount(
+											getMonthlyOccurrenceEstimate(
 												txn,
 												yearNum,
 												item.monthNumber,
@@ -205,6 +207,20 @@ export default function YearsScreen() {
 							</XStack>
 						))}
 					</YStack>
+
+					<Button
+						width="60%"
+						backgroundColor="$primary200"
+						borderRadius={40}
+						height={50}
+						justifyContent="center"
+						alignSelf="center"
+						onPress={() => router.push('/budget_wizard')}
+					>
+						<SizableText fontWeight="bold" color="$white">
+							{t('Edit Budget')}
+						</SizableText>
+					</Button>
 				</YStack>
 			</ScrollView>
 

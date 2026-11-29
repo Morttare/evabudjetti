@@ -12,6 +12,7 @@ import {
 	YStack,
 } from 'tamagui';
 import { DEFAULT_ACCOUNT_ID, type RealTransaction } from '../dataModel';
+import CategoryInfoButton from './CategoryInfoButton';
 import { MultiPlatformDatePicker } from './MultiPlatformDatePicker';
 
 type RealTransactionModalProps = {
@@ -137,7 +138,6 @@ const RealTransactionModal = ({
 
 	return (
 		<View style={styles.container}>
-			<Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
 			<View pointerEvents="box-none" style={styles.cardContainer}>
 				<YStack
 					backgroundColor="$background"
@@ -204,19 +204,31 @@ const RealTransactionModal = ({
 
 							{/* Category Selection */}
 							<YStack gap={8}>
-								<SizableText color="$primary100" size="$title2">
-									{t('Category')}
-								</SizableText>
+								<XStack
+									alignItems="center"
+									justifyContent="flex-start"
+									gap="$2"
+								>
+									<SizableText
+										color="$primary100"
+										size="$title2"
+									>
+										{t('Category')}
+									</SizableText>
+									<CategoryInfoButton />
+								</XStack>
 								<XStack flexWrap="wrap">
 									<Button
 										onPress={() =>
 											setCategoryModalVisible(true)
 										}
 										icon={Plus}
-										size={26}
-										padding={14}
+										size={40}
 										marginRight={8}
 										marginBottom={8}
+										borderWidth={1}
+										borderColor="$primary200"
+										backgroundColor="$white"
 									/>
 
 									{displayCategories.map(({ key, label }) => {
@@ -228,17 +240,22 @@ const RealTransactionModal = ({
 												onPress={() =>
 													setSelectedCategory(key)
 												}
-												size={28}
-												padding={14}
+												size={40}
+												paddingHorizontal={14}
 												marginRight={8}
 												marginBottom={8}
+												borderWidth={1}
+												borderColor="$primary200"
 												backgroundColor={
 													selected
-														? '$primary200'
+														? '$primary300'
 														: '$white'
 												}
 											>
-												<SizableText size={'$title3'}>
+												<SizableText
+													color="$primary100"
+													size="$title3"
+												>
 													{label}
 												</SizableText>
 											</Button>
@@ -288,7 +305,7 @@ const RealTransactionModal = ({
 							disabled={isDisabled}
 						>
 							<SizableText color="$white" size="$title3">
-								{t('Add')}
+								{t('Save')}
 							</SizableText>
 						</Button>
 					</XStack>
@@ -308,6 +325,12 @@ const RealTransactionModal = ({
 					alignItems="center"
 					zIndex={1000}
 				>
+					<Pressable
+						style={StyleSheet.absoluteFill}
+						onPress={() => setCategoryModalVisible(false)}
+						accessibilityRole="button"
+						accessibilityLabel={t('Cancel')}
+					/>
 					<YStack
 						backgroundColor="$white"
 						borderColor="$primary100"
@@ -323,7 +346,11 @@ const RealTransactionModal = ({
 						width={'80%'}
 						gap={20}
 					>
-						<SizableText size={'$title1'} marginBottom={8}>
+						<SizableText
+							size={'$title1'}
+							marginBottom={8}
+							color="$primary100"
+						>
 							{t('Add category')}
 						</SizableText>
 						<Input
@@ -362,7 +389,7 @@ const RealTransactionModal = ({
 								style={styles.button}
 							>
 								<SizableText size={'$title2'} color={'$white'}>
-									{t('Save')}
+									{t('Add')}
 								</SizableText>
 							</Button>
 						</XStack>
