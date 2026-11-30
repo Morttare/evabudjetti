@@ -56,13 +56,14 @@ pnpm run web
 
 ## **Project Status**
 
-There have been three groups working on this project as part of a university course. The current state of the project is a nearly complete implementation of basic features, with a rethought app structure. There are still some rough edges and missing features, and the core functionality has some bugs that need to be ironed out. The next group from the course may continue development and maintenance.
+There have been four groups working on this project as part of a university course. The current state of the project is a usable app with a nearly complete implementation of basic features, though there are still some rough edges and missing features. The next group from the course may continue development and maintenance.
 
 | Group | What they did |
 | --- | --- |
 | Group 1 | UI prototypes, implementation attempt |
 | Group 2 | Unfinished reimplementation on the current, more modern stack |
-| Group 3 (our group) | Rethinking of the app structure and nearly complete implementation of basic features |
+| Group 3 | Rethinking of the app structure and nearly complete implementation of basic features |
+| Group 4 (our group) | Finishing up the basic features, with mostly optimizations and QoL features left to add |
 
 ### **Leftovers from the current backlog**
 
