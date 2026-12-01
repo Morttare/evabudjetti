@@ -1,8 +1,14 @@
 import { Calendar, ChevronDown } from '@tamagui/lucide-icons';
 import { useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Modal, Pressable, ScrollView, StyleSheet } from 'react-native';
+import {
+	type LayoutChangeEvent,
+	Modal,
+	Pressable,
+	ScrollView,
+	StyleSheet,
+} from 'react-native';
 import { Button, SizableText, View, XStack, YStack } from 'tamagui';
 import { useTransactionSummaries } from '@/src/finance/hook/useTransactionSummaries';
 
@@ -11,20 +17,46 @@ interface MonthMeta {
 	translationKey: string; // Key used for i18n
 }
 
+// Function to determine what months are shown
+export function getVisibleSummaryMonthCount(
+	selectedYear: number,
+	currentYear: number,
+	currentMonth: number,
+): number {
+	if (selectedYear < currentYear) {
+		return 12;
+	}
+
+	if (selectedYear > currentYear) {
+		return 0;
+	}
+
+	return currentMonth + 1;
+}
+
 export default function YearsScreen() {
 	const router = useRouter();
 	const { t } = useTranslation();
 
-	const currentYear = new Date().getFullYear();
-	const [isOpen, setIsOpen] = useState(false);
-	const [selectedYear, setSelectedYear] = useState<string>(
-		String(currentYear),
-	);
-
-	const yearNum = Number(selectedYear);
-	const currentDate = new Date();
+	const [currentDate, setCurrentDate] = useState(() => new Date());
+	const currentYear = currentDate.getFullYear();
 	const currentMonth = currentDate.getMonth();
+	const [isOpen, setIsOpen] = useState(false);
+	const [selectedYear, setSelectedYear] = useState<string | null>(null);
+	const [monthTileWidth, setMonthTileWidth] = useState(0);
+
+	const yearNum = Number(selectedYear ?? currentYear);
 	const endMonth = yearNum === currentYear ? currentMonth : 11;
+
+	useEffect(() => {
+		const nextMonth = new Date(currentYear, currentMonth + 1, 1);
+		const timeoutId = setTimeout(
+			() => setCurrentDate(new Date()),
+			nextMonth.getTime() - currentDate.getTime(),
+		);
+
+		return () => clearTimeout(timeoutId);
+	}, [currentDate, currentMonth, currentYear]);
 
 	const yearlySummaries = useTransactionSummaries(
 		yearNum,
@@ -34,11 +66,10 @@ export default function YearsScreen() {
 	);
 
 	const availableYears = useMemo(() => {
-		const currentYear = new Date().getFullYear();
 		return Array.from({ length: 6 }, (_, i) =>
 			String(currentYear - i),
 		).reverse();
-	}, []);
+	}, [currentYear]);
 
 	// Define the 12 months with their index and specific translation keys
 	const monthsMeta: MonthMeta[] = useMemo(
@@ -59,14 +90,23 @@ export default function YearsScreen() {
 		[],
 	);
 
+	const visibleMonths = useMemo(
+		() =>
+			monthsMeta.slice(
+				0,
+				getVisibleSummaryMonthCount(yearNum, currentYear, currentMonth),
+			),
+		[monthsMeta, yearNum, currentYear, currentMonth],
+	);
+
 	// Split months into chunks of 3 for a 3x4 grid structure (4 rows of 3 columns)
 	const monthRows = useMemo(() => {
 		const rows = [];
-		for (let i = 0; i < monthsMeta.length; i += 3) {
-			rows.push(monthsMeta.slice(i, i + 3));
+		for (let i = 0; i < visibleMonths.length; i += 3) {
+			rows.push(visibleMonths.slice(i, i + 3));
 		}
 		return rows;
-	}, [monthsMeta]);
+	}, [visibleMonths]);
 
 	return (
 		<YStack flex={1} backgroundColor="$background">
@@ -110,7 +150,7 @@ export default function YearsScreen() {
 									<Calendar size={18} color="$primary100" />
 								</View>
 								<SizableText fontWeight="bold" size="$5">
-									{t('Year')} {selectedYear}
+									{t('Year')} {yearNum}
 								</SizableText>
 							</XStack>
 						</Button>
@@ -156,8 +196,40 @@ export default function YearsScreen() {
 									return (
 										<Button
 											key={month.monthNumber}
-											flex={1}
+											flex={
+												row.length === 3 ? 1 : undefined
+											}
 											height={100}
+											// Measure a full row's tile width so partial rows
+											// can use the same size.
+											onLayout={
+												row.length === 3
+													? (
+															event: LayoutChangeEvent,
+														) => {
+															const width =
+																event
+																	.nativeEvent
+																	.layout
+																	.width;
+															setMonthTileWidth(
+																(
+																	currentWidth,
+																) =>
+																	currentWidth ===
+																	width
+																		? currentWidth
+																		: width,
+															);
+														}
+													: undefined
+											}
+											width={
+												row.length < 3 &&
+												monthTileWidth > 0
+													? monthTileWidth
+													: undefined
+											}
 											backgroundColor={bgColor}
 											borderRadius="$3"
 											borderWidth={1}
@@ -197,6 +269,26 @@ export default function YearsScreen() {
 										</Button>
 									);
 								})}
+								{row.length < 3 && (
+									<View
+										key="empty-1"
+										width={
+											monthTileWidth > 0
+												? monthTileWidth
+												: '30%'
+										}
+									/>
+								)}
+								{row.length < 2 && (
+									<View
+										key="empty-2"
+										width={
+											monthTileWidth > 0
+												? monthTileWidth
+												: '30%'
+										}
+									/>
+								)}
 							</XStack>
 						))}
 					</YStack>
