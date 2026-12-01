@@ -1,5 +1,7 @@
-{/* THIS DOCUMENT IS UNUSED. NEW IMPLEMENTATION ON DailyBalanceView.txt.
-	BEFORE DELETING, PLEASE CHECK ALL ROUTES TO CONFIRM.*/}
+/**
+ * This screen is currently unused; DailyBalanceView is the current implementation.
+ * Keep this file until its routes and references have been checked before removal.
+ */
 /** @type {import('tailwindcss').Config} */
 module.exports = {
 	content: [],
