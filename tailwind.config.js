@@ -1,3 +1,5 @@
+{/* THIS DOCUMENT IS UNUSED. NEW IMPLEMENTATION ON DailyBalanceView.txt.
+	BEFORE DELETING, PLEASE CHECK ALL ROUTES TO CONFIRM.*/}
 /** @type {import('tailwindcss').Config} */
 module.exports = {
 	content: [],

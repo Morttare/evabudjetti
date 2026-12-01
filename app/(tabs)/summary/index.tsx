@@ -2,7 +2,13 @@ import { Calendar, ChevronDown } from '@tamagui/lucide-icons';
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Modal, Pressable, ScrollView, StyleSheet } from 'react-native';
+import {
+	type LayoutChangeEvent,
+	Modal,
+	Pressable,
+	ScrollView,
+	StyleSheet,
+} from 'react-native';
 import { Button, SizableText, View, XStack, YStack } from 'tamagui';
 import { useTransactionSummaries } from '@/src/finance/hook/useTransactionSummaries';
 
@@ -37,6 +43,7 @@ export default function YearsScreen() {
 	const currentMonth = currentDate.getMonth();
 	const [isOpen, setIsOpen] = useState(false);
 	const [selectedYear, setSelectedYear] = useState<string | null>(null);
+	const [monthTileWidth, setMonthTileWidth] = useState(0);
 
 	const yearNum = Number(selectedYear ?? currentYear);
 	const endMonth = yearNum === currentYear ? currentMonth : 11;
@@ -189,8 +196,40 @@ export default function YearsScreen() {
 									return (
 										<Button
 											key={month.monthNumber}
-											width="30%"
+											flex={
+												row.length === 3 ? 1 : undefined
+											}
 											height={100}
+											// Measure a full row's tile width so partial rows
+											// can use the same size.
+											onLayout={
+												row.length === 3
+													? (
+															event: LayoutChangeEvent,
+														) => {
+															const width =
+																event
+																	.nativeEvent
+																	.layout
+																	.width;
+															setMonthTileWidth(
+																(
+																	currentWidth,
+																) =>
+																	currentWidth ===
+																	width
+																		? currentWidth
+																		: width,
+															);
+														}
+													: undefined
+											}
+											width={
+												row.length < 3 &&
+												monthTileWidth > 0
+													? monthTileWidth
+													: undefined
+											}
 											backgroundColor={bgColor}
 											borderRadius="$3"
 											borderWidth={1}
@@ -231,10 +270,24 @@ export default function YearsScreen() {
 									);
 								})}
 								{row.length < 3 && (
-									<View key="empty-1" width="30%" />
+									<View
+										key="empty-1"
+										width={
+											monthTileWidth > 0
+												? monthTileWidth
+												: '30%'
+										}
+									/>
 								)}
 								{row.length < 2 && (
-									<View key="empty-2" width="30%" />
+									<View
+										key="empty-2"
+										width={
+											monthTileWidth > 0
+												? monthTileWidth
+												: '30%'
+										}
+									/>
 								)}
 							</XStack>
 						))}
