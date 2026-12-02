@@ -65,13 +65,6 @@ There have been four groups working on this project as part of a university cour
 | Group 3 | Rethinking of the app structure and nearly complete implementation of basic features |
 | Group 4 (our group) | Finishing up the basic features, with mostly optimizations and QoL features left to add |
 
-### **Leftovers from the current backlog**
-
-See the open issues for a more detailed list of remaining tasks and bugs.
-Our project board is located at https://github.com/users/otsorouhiainen/projects/8/views/1.
-
-Fixing the higher priority bugs from the project board and implementing some of the missing features would be a good starting point for the next group.
-
 ### **💡 Development Notes**
 
 For a new group, the "Import repository" functionality on GitHub can be a good way to transition the code to a new repository. It preserves the commit history and makes it easy to set up a new repo with the existing codebase.
@@ -82,13 +75,11 @@ If some time has been passed since the last development activity, it is recommen
 
 To properly test and develop new features, each team member should have either an iOS or Android device with the Expo Go app installed.
 
-The web version is not fully functional and should be avoided for development use. Notably, the database the app uses is not reliably functional in the web version. There have been attempts at getting the database working on web and the latest progress in in https://github.com/otsorouhiainen/evabudjetti/pull/175, but some group members reported timeouts while others were able to get it working. The current main branch contains some fallback Zustand stores to replace the database on web, but they are not fully functional and should be considered a temporary solution.
+The web version is not fully functional and should be avoided for development use. Notably, the database the app uses is not reliably functional in the web version. There have been attempts at getting the database working on web, but some group members reported timeouts while others were able to get it working. The current main branch contains some fallback Zustand stores to replace the database on web, but they are not fully functional and should be considered a temporary solution.
 
 ### **Useful documents**
 
-The current development process is described in more detail in our [DEVELOPMENT.md](DEVELOPMENT.md) file. The test report from the third group is located [here](docs/G18-TestRep-v5.pdf), which contains a detailed report of manually tested features and found bugs. The project board of the third group is located [here](https://github.com/users/otsorouhiainen/projects/8/views/1). The final report of the third group should be requested from the customer, as it contains some sensitive information and is not included in the repository. Some of the customer's written requirements (in Finnish) are located [here](docs/Maarittelya_Testitapaukset.pdf).
-
-In the docs/ folder, there is also the first group's initial UI prototypes, from which some design ideas have been taken. The second group's documents have not been included in the repository, as they are not that relevant for the current version, but they can be requested from the customer if needed.
+The current development process is described in more detail in our [DEVELOPMENT.md](DEVELOPMENT.md) file. Useful documentation left over from / produced by previous groups can be found in the docs/ folder. Final reports of previous groups should be requested from the customer, as it contains some sensitive information and is not included in the repository.
 
 ### **📂 Project Structure**
 
