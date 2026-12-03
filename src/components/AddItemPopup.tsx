@@ -28,22 +28,23 @@ import type {
 import { DEFAULT_ACCOUNT_ID } from '../dataModel';
 import { useCategoryStore } from '../store/categoryStore';
 import { getCategoryDisplayName } from '../utils/categoryName';
+import CategoryInfoButton from './CategoryInfoButton';
 import { MultiPlatformDatePicker } from './MultiPlatformDatePicker';
 
 type AddItemPopupProps = {
 	item: Persisted<PlannedTransaction> | PlannedTransaction | null;
+	transactionType: TransactionType;
 	onSave: (item: PlannedTransaction) => Promise<unknown>;
 	onDelete: () => Promise<void>;
 	onClose: () => void;
-	transactionType: TransactionType;
 };
 
 const AddItemPopup = ({
 	item,
+	transactionType,
 	onSave,
 	onDelete,
 	onClose,
-	transactionType,
 }: AddItemPopupProps) => {
 	const REOCCURENCE_OPTIONS: RecurrenceBase[] = [
 		'day',
@@ -127,8 +128,11 @@ const AddItemPopup = ({
 		if (item !== null) await onDelete();
 		onClose();
 	};
+
 	return (
 		<View style={styles.container}>
+			<Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
+
 			<YStack
 				backgroundColor="$background"
 				borderColor="$primary100"
@@ -143,8 +147,15 @@ const AddItemPopup = ({
 			>
 				<XStack justifyContent="space-between">
 					<SizableText color="$primary100" size="$title1">
-						{item !== null ? t('Edit item') : t('Add a new item')}
+						{item !== null
+							? item.type === 'expense'
+								? t('Edit expense')
+								: t('Edit income')
+							: transactionType === 'expense'
+								? t('Add expense')
+								: t('Add income')}
 					</SizableText>
+
 					{item !== null && (
 						<Button
 							size="$buttons.lg"
@@ -153,13 +164,10 @@ const AddItemPopup = ({
 							color="$white"
 							icon={Trash2}
 							onPress={handleDelete}
-							/*
-								color="$white"
-								backgroundColor="$danger500"
-								height="100%" */
-						></Button>
+						/>
 					)}
 				</XStack>
+
 				<ScrollView
 					style={styles.inputsContainer}
 					contentContainerStyle={styles.inputsContent}
@@ -180,6 +188,7 @@ const AddItemPopup = ({
 							onChangeText={setName}
 						/>
 					</View>
+
 					<View style={styles.singleItemContainer}>
 						<SizableText color="$primary100" size="$title3">
 							{t('Amount')}
@@ -190,12 +199,15 @@ const AddItemPopup = ({
 							placeholderTextColor="#a3a3a3"
 							style={styles.input}
 							maxLength={12}
-							defaultValue={amount ? String(amount) : undefined}
+							value={amount !== null ? String(amount) : ''}
 							keyboardType="numeric"
 							onChangeText={(text: string) => {
-								text = `${text.replace(',', '.')}`;
-								const input = Number(text);
-								if (!Number.isNaN(input) && input >= 0) {
+								const input = Number(text.replace(',', '.'));
+								if (
+									text.trim() !== '' &&
+									!Number.isNaN(input) &&
+									input >= 0
+								) {
 									setAmount(input);
 								} else {
 									setAmount(null);
@@ -203,10 +215,15 @@ const AddItemPopup = ({
 							}}
 						/>
 					</View>
+
 					<View style={styles.categoryContainer}>
-						<SizableText color="$primary100" size="$title3">
-							{t('Category')}
-						</SizableText>
+						<XStack alignItems="center" gap="$2">
+							<SizableText color="$primary100" size="$title3">
+								{t('Category')}
+							</SizableText>
+							<CategoryInfoButton />
+						</XStack>
+
 						<XStack flexWrap="wrap">
 							<Button
 								onPress={() => {
@@ -221,6 +238,7 @@ const AddItemPopup = ({
 								borderColor="$primary200"
 								backgroundColor="$white"
 							/>
+
 							{[
 								{
 									id: 0,
@@ -237,6 +255,7 @@ const AddItemPopup = ({
 									})),
 							].map((category) => {
 								const selected = category.id === categoryId;
+
 								return (
 									<Button
 										key={category.id}
@@ -253,10 +272,7 @@ const AddItemPopup = ({
 											selected ? '$primary300' : '$white'
 										}
 									>
-										<SizableText
-											color="$primary100"
-											size="$title3"
-										>
+										<SizableText color="$primary100">
 											{category.name}
 										</SizableText>
 									</Button>
@@ -264,6 +280,7 @@ const AddItemPopup = ({
 							})}
 						</XStack>
 					</View>
+
 					<View style={styles.singleItemContainer}>
 						<SizableText color="$primary100" size="$title3">
 							{t('Start Date')}:
@@ -274,16 +291,13 @@ const AddItemPopup = ({
 							onChange={setStartDate}
 						/>
 					</View>
+
 					<View style={styles.recurrenceContainer}>
-						<XStack
-							style={{
-								alignItems: 'center',
-								gap: 8,
-							}}
-						>
+						<XStack alignItems="center" gap={8}>
 							<SizableText color="$primary100" size="$title3">
 								{t('Reoccurrence')}:
 							</SizableText>
+
 							<Checkbox
 								checked={hasReocurrence}
 								onCheckedChange={() => {
@@ -292,9 +306,7 @@ const AddItemPopup = ({
 										setEndDate(null);
 									} else {
 										setReoccurence(
-											item?.recurrenceBase
-												? item.recurrenceBase
-												: 'month',
+											item?.recurrenceBase ?? 'month',
 										);
 									}
 								}}
@@ -305,6 +317,7 @@ const AddItemPopup = ({
 								</Checkbox.Indicator>
 							</Checkbox>
 						</XStack>
+
 						{hasReocurrence && (
 							<YStack
 								style={{
@@ -320,39 +333,38 @@ const AddItemPopup = ({
 										color="$primary100"
 										textAlign="center"
 										maxLength={3}
-										borderColor={'$primary100'}
+										borderColor="$primary100"
 										style={{
 											minWidth: '21%',
 											height: 45,
 										}}
-										defaultValue={String(
-											item ? item.recurrenceInterval : 1,
-										)}
+										value={String(reoccurenceInterval)}
 										keyboardType="numeric"
 										onChangeText={(text: string) => {
 											const interval = Number(text);
-											interval > 0 &&
-											!Number.isNaN(interval)
-												? setReoccurenceInterval(
-														Number(interval),
-													)
-												: setReoccurenceInterval(0);
+											setReoccurenceInterval(
+												interval > 0 &&
+													!Number.isNaN(interval)
+													? interval
+													: 0,
+											);
 										}}
 									/>
+
 									<View>
 										<Select
 											disablePreventBodyScroll
 											native="web"
-											defaultValue={
-												reoccurence
-													? reoccurence
-													: 'month'
+											value={reoccurence ?? 'month'}
+											onValueChange={(value) =>
+												setReoccurence(
+													value as RecurrenceBase,
+												)
 											}
 										>
 											<Select.Trigger
-												borderColor={'$primary100'}
-												height={'45'}
-												/* Border style changes when selection is active */
+												borderColor="$primary100"
+												height="45"
 												borderWidth={recSelect ? 2 : 1}
 												borderBottomLeftRadius={
 													recSelect ? 0 : 15
@@ -362,14 +374,10 @@ const AddItemPopup = ({
 												}
 												iconAfter={ChevronDown}
 												onPressOut={() =>
-													recSelect
-														? toggleRecSelect(false)
-														: toggleRecSelect(true)
+													toggleRecSelect(!recSelect)
 												}
 											>
-												<Select.Value
-													color={'$primary100'}
-												/>
+												<Select.Value color="$primary100" />
 											</Select.Trigger>
 
 											<Select.Content>
@@ -378,65 +386,17 @@ const AddItemPopup = ({
 														{REOCCURENCE_OPTIONS.map(
 															(opt, i) => (
 																<Select.Item
-																	/* Manually hide and disable the dropdown menu when necessary.
-																	This is not optimal and should probably be changed at some point*/
-																	opacity={
-																		recSelect
-																			? 100
-																			: 0
-																	}
-																	disabled={
-																		!recSelect
-																	}
-																	zIndex={
-																		recSelect
-																			? 2000
-																			: 0
-																	}
-																	borderColor={
-																		'$primary100'
-																	}
-																	borderWidth={
-																		2
-																	}
-																	borderTopWidth={
-																		0
-																	}
-																	borderBottomWidth={
-																		i ===
-																		REOCCURENCE_OPTIONS.length -
-																			1
-																			? 2
-																			: 0
-																	}
-																	alignSelf="center"
-																	marginTop={
-																		-0.5
-																	}
-																	index={i}
 																	key={opt}
+																	index={i}
 																	value={opt}
-																	onTouchEnd={() => {
-																		setReoccurence(
-																			opt,
-																		);
-																		toggleRecSelect(
-																			false,
-																		);
-																	}}
 																>
-																	<Select.ItemText
-																		color={
-																			'$primary100'
-																		}
-																		alignContent="center"
-																	>
+																	<Select.ItemText color="$primary100">
 																		{t(
 																			'Rec_' +
 																				opt,
 																		)}
 																	</Select.ItemText>
-																	<Select.ItemIndicator marginLeft="10">
+																	<Select.ItemIndicator>
 																		<Check
 																			size={
 																				16
@@ -454,7 +414,7 @@ const AddItemPopup = ({
 
 									<Text
 										color="$primary100"
-										fontWeight={'bold'}
+										fontWeight="bold"
 										paddingVertical={10}
 									>
 										{t('Interval')}
@@ -462,14 +422,10 @@ const AddItemPopup = ({
 								</XStack>
 							</YStack>
 						)}
+
 						{hasReocurrence && (
 							<View style={styles.endDateContainer}>
-								<XStack
-									style={{
-										alignItems: 'center',
-										gap: 8,
-									}}
-								>
+								<XStack alignItems="center" gap={8}>
 									<SizableText
 										style={{ height: '100%' }}
 										color="$primary100"
@@ -477,21 +433,20 @@ const AddItemPopup = ({
 									>
 										{t('End Date')}:
 									</SizableText>
+
 									<Checkbox
 										checked={hasEndDate}
 										onCheckedChange={() =>
 											hasEndDate
 												? setEndDate(null)
 												: setEndDate(
-														item?.endDate
-															? item.endDate
-															: addMonths(
-																	new Date(),
-																	1,
-																),
+														item?.endDate ??
+															addMonths(
+																new Date(),
+																1,
+															),
 													)
 										}
-										// Default end date should change based on interval?
 										size="$10"
 									>
 										<Checkbox.Indicator>
@@ -499,6 +454,7 @@ const AddItemPopup = ({
 										</Checkbox.Indicator>
 									</Checkbox>
 								</XStack>
+
 								{hasEndDate && (
 									<MultiPlatformDatePicker
 										value={endDate}
@@ -510,6 +466,7 @@ const AddItemPopup = ({
 						)}
 					</View>
 				</ScrollView>
+
 				<View style={styles.buttonRow}>
 					<Button
 						borderRadius={28}
@@ -522,6 +479,7 @@ const AddItemPopup = ({
 							{t('Cancel')}
 						</SizableText>
 					</Button>
+
 					<Button
 						borderRadius={28}
 						backgroundColor={
@@ -537,12 +495,14 @@ const AddItemPopup = ({
 					</Button>
 				</View>
 			</YStack>
+
 			{categoryModalVisible && (
 				<View style={styles.categoryOverlay}>
 					<Pressable
 						style={StyleSheet.absoluteFill}
 						onPress={() => setCategoryModalVisible(false)}
 					/>
+
 					<YStack
 						backgroundColor="$white"
 						borderColor="$primary100"
@@ -560,6 +520,7 @@ const AddItemPopup = ({
 						<SizableText color="$primary100" size="$title1">
 							{t('Add category')}
 						</SizableText>
+
 						<Input
 							color="$primary100"
 							value={newCategoryName}
@@ -571,11 +532,13 @@ const AddItemPopup = ({
 							px="10px"
 							fontSize="$title3"
 						/>
+
 						{categoryError && (
 							<SizableText color="$danger500">
 								{categoryError}
 							</SizableText>
 						)}
+
 						<XStack width="100%" justifyContent="space-between">
 							<Button
 								borderRadius={28}
@@ -592,6 +555,7 @@ const AddItemPopup = ({
 									{t('Cancel')}
 								</SizableText>
 							</Button>
+
 							<Button
 								borderRadius={28}
 								backgroundColor="$primary200"
@@ -602,7 +566,7 @@ const AddItemPopup = ({
 								}}
 							>
 								<SizableText color="$white" size="$title3">
-									{t('Save')}
+									{t('Add')}
 								</SizableText>
 							</Button>
 						</XStack>

@@ -1,9 +1,9 @@
-import { Check, ChevronDown, Plus } from '@tamagui/lucide-icons';
+import { ArrowLeft, Check, ChevronDown, Plus } from '@tamagui/lucide-icons';
 import { format } from 'date-fns';
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Modal, ScrollView, StyleSheet, View } from 'react-native';
+import { Modal, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
 	Button,
@@ -101,15 +101,32 @@ export default function BudgetWizard() {
 		setPopupVisible(false);
 	};
 
+	const handleBack = () => {
+		if (router.canGoBack()) {
+			router.back();
+			return;
+		}
+		router.replace('/');
+	};
+
 	const handleFinish = () => {
 		timeframeDraft.save();
 		invalidateFinanceCaches();
-		router.push('/');
+		router.replace('/');
 	};
 
 	return (
 		<SafeAreaView style={{ flex: 1 }}>
 			<View style={styles.container}>
+				<Button
+					circular
+					chromeless
+					size="$5"
+					icon={<ArrowLeft size="$icons.md" color="$primary100" />}
+					accessibilityLabel={t('Previous')}
+					onPress={handleBack}
+					style={styles.backButton}
+				/>
 				{/* -- Add Item PopUp -- */}
 				<Modal
 					visible={popupVisible}
@@ -164,20 +181,17 @@ export default function BudgetWizard() {
 						{t(currentStep.header)}
 					</SizableText>
 				</View>
-				<ScrollView
-					contentContainerStyle={{ flexGrow: 1 }}
-					style={styles.content}
-				>
+				<View style={styles.content}>
 					{currentStep.header === 'Timeframe' ? (
-						<YStack gap="$3" padding="$3">
+						<YStack gap="$2" padding="$3">
 							<SizableText color="$gray700">
 								{t('Timeframe info')}
 							</SizableText>
-							<SizableText color="$gray700">
-								{t('Timeframe start info')}
-							</SizableText>
 							<XStack alignItems="center" gap="$2">
-								<SizableText color="$gray700">
+								<SizableText
+									color="$primary100"
+									fontWeight="bold"
+								>
 									{t('Start date')} *
 								</SizableText>
 								<MultiPlatformDatePicker
@@ -186,10 +200,8 @@ export default function BudgetWizard() {
 									onChange={timeframeDraft.setStartDate}
 								/>
 							</XStack>
-							<SizableText color="$gray700">
-								{t('Timeframe length info')}
-							</SizableText>
-							<SizableText color="$gray700">
+
+							<SizableText color="$primary100" fontWeight="bold">
 								{t('Timeframe length')}
 							</SizableText>
 							<XStack gap="$2" alignItems="unset">
@@ -338,7 +350,7 @@ export default function BudgetWizard() {
 									</SizableText>
 									<Button
 										borderRadius={40}
-										height={50}
+										height={45}
 										backgroundColor="$primary200"
 										onPress={() =>
 											timeframeDraft.applySuggestion(
@@ -346,7 +358,10 @@ export default function BudgetWizard() {
 											)
 										}
 									>
-										<SizableText color="$white">
+										<SizableText
+											color="$white"
+											size="$title2"
+										>
 											{t('Use suggestion')}
 										</SizableText>
 									</Button>
@@ -372,30 +387,35 @@ export default function BudgetWizard() {
 					)}
 					{/* Empty Y-stack to get margin after last budget item*/}
 					<YStack marginTop="10" />
-				</ScrollView>
-				<View style={styles.addIconContainer}>
-					<Button
-						borderRadius={28}
-						backgroundColor="$primary200"
-						icon={Plus}
-						color="$white"
-						onPress={() => setPopupVisible(true)}
-						style={styles.addIcon}
-					/>
 				</View>
+				{stepIndex !== 2 && (
+					<View style={styles.addIconContainer}>
+						<Button
+							borderRadius={28}
+							backgroundColor="$primary200"
+							icon={<Plus size={24} />}
+							color="$white"
+							onPress={() => {
+								setSelectedItem(null);
+								setPopupVisible(true);
+							}}
+							style={styles.addIcon}
+						/>
+					</View>
+				)}
 				<View style={styles.buttonContainer}>
 					<Button
 						borderRadius={28}
-						style={styles.footerButton}
-						backgroundColor={
-							stepIndex === 0 ? '$primary300' : '$primary200'
-						}
+						width="45%"
+						height={50}
+						borderColor={stepIndex === 0 ? '#9999' : '$primary200'}
+						backgroundColor={stepIndex === 0 ? '#F2F2F2' : '$white'}
 						disabled={stepIndex === 0}
 						onPress={() => setStepIndex(stepIndex - 1)}
 					>
 						<SizableText
 							adjustsFontSizeToFit
-							color="$white"
+							color={stepIndex === 0 ? '#9999' : '$primary100'}
 							size="$title1"
 						>
 							{t('Previous')}
@@ -404,7 +424,8 @@ export default function BudgetWizard() {
 					{stepIndex === wizardData.length - 1 ? (
 						<Button
 							borderRadius={28}
-							style={styles.footerButton}
+							width="45%"
+							height={50}
 							backgroundColor="$primary200"
 							onPress={handleFinish}
 						>
@@ -415,13 +436,15 @@ export default function BudgetWizard() {
 					) : (
 						<Button
 							borderRadius={28}
-							backgroundColor="$primary200"
-							style={styles.footerButton}
+							backgroundColor="$white"
+							borderColor="$primary200"
+							width="45%"
+							height={50}
 							onPress={() => setStepIndex(stepIndex + 1)}
 						>
 							<SizableText
 								adjustsFontSizeToFit
-								color="$white"
+								color="$primary100"
 								size="$title1"
 							>
 								{t('Next')}
@@ -435,6 +458,12 @@ export default function BudgetWizard() {
 }
 
 const styles = StyleSheet.create({
+	backButton: {
+		position: 'absolute',
+		top: 8,
+		left: 8,
+		zIndex: 10,
+	},
 	topContent: {
 		height: '20%',
 	},
@@ -456,8 +485,8 @@ const styles = StyleSheet.create({
 		flexDirection: 'column',
 		marginTop: 5,
 		height: '60%',
-		borderTopWidth: 2,
-		borderBottomWidth: 2,
+		borderTopWidth: 1,
+		borderBottomWidth: 1,
 	},
 	itemContainer: {
 		flexDirection: 'row',

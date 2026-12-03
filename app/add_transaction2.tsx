@@ -1,3 +1,8 @@
+/**
+ * This screen is currently unused; DailyBalanceView is the current implementation.
+ * Keep this file until its routes and references have been checked before removal.
+ */
+
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal } from 'react-native';

@@ -46,6 +46,8 @@ i18next
 					'Enter correct date in the format dd.mm.yyyy',
 				'Add new': 'Add new',
 				'Category': 'Category',
+				'Category info title': 'Category guide',
+				'Category info text': 'With categories you can organize your income and expenses into different groups and see where your money is going. This makes it easier to manage your budget and track your finances. You can add, edit, and delete categories as needed. To add a category, press the + button, and to delete a category, go to settings.',
 				'Add category': 'Add category',
 				'Enter category': 'Enter category',
 				'Cancel': 'Cancel',
@@ -140,13 +142,14 @@ i18next
 				'Expenses': 'Expenses',
 				'Balance': 'Balance',
 				'Available': 'Available',
+				'Instructions': 'Instructions',
 				'What are usable funds?': 'What are usable funds?',
 				'Help Usable funds':
-					'Usable funds are the money left after planned expenses, available for other spending or saving during the month.',
+					'Usable funds is the daily amount left over after planned expenses, available for other spending or saving.',
 				'Help Homepage': 
-					'Homepage: once you have created a budget and added your account balance, the homepage shows your usable funds and account balance. You can edit the balance directly on the homepage. Remember to check your balance regularly so that the spending allowance stays up to date.\n' +
-					'Funds: record your income and expenses on the Funds page. You can edit and delete them in the same place.\n' +
-					'Budget: add planned income and expenses on the Budget page. You can edit and delete them later.\n' +
+					'Homepage: once you have created a budget and added your account balance, the homepage shows your usable funds and account balance. You can edit the balance directly on the homepage. Remember to check your balance regularly so that the usable funds stays up to date.\n' +
+					'Funds: record your income and expenses as they happen. You can edit and delete them in the same place.\n' +
+					'Budget: add recurring items and larger one-off items. You can edit and delete them later.\n' +
 					'Bookkeeping: view actual monthly income and expenses.',
 				'Close': 'Close',
 				'Future events': 'Future events',
@@ -256,6 +259,8 @@ i18next
 				'2. instruction': 'When you have set your budget, you can see your usable funds as well as your monthly and yearly budget and you can edit your existing budget.',
 				'I have read the terms and conditions': 'I have read the terms and conditions',
 				'Continue': 'Continue',
+				'Balance saved!': 'Balance saved!',
+				'Budget setup next': 'Next, add your budgeted incomes and expenses, and set the usable funds timeframe.',
 
 				// SUMMARY
 				'Choose a year': 'Choose a year',
@@ -267,6 +272,15 @@ i18next
 				// SETTINGS
 				'Language': 'Language',
 				'Timeframe': 'Timeframe',
+				'Category manager': 'Category manager',
+				'Delete category': 'Delete category',
+				'Delete category confirmation':
+					'Delete {{category}}?',
+				'Category transactions will move to Other':
+					'Transactions in this category will be moved to Other.',
+				'No categories yet': 'No categories yet',
+				'Failed to delete category': 'Failed to delete category',
+				'Deleting': 'Deleting...',
 				'Start date': 'Start date',
 				'Timeframe length': 'Timeframe length',
 				'days': 'days',
@@ -317,6 +331,8 @@ i18next
 					'Anna oikea päivämäärä muodossa pp.kk.vvvv',
 				'Add new': 'Lisää uusi',
 				'Category': 'Kategoria',
+				'Category info title': 'Ohjeet kategoroiden käyttöön',
+				'Category info text': 'Kategorioiden avulla voit jaotella tuloja ja menoja eri ryhmiin ja nähdä mihin rahaa kuluu. Tämä helpottaa budjetin hallintaa ja talouden seurantaa. Voit lisätä, muokata ja poistaa kategorioita tarpeidesi mukaan. Kategorioiden lisääminen onnistuu + -nappia painamalla, ja poistaminen tapahtuu asetuksista.',
 				'Add category': 'Lisää kategoria',
 				'Enter category': 'Kirjoita kategoria',
 				'Cancel': 'Peruuta',
@@ -440,15 +456,15 @@ i18next
 				'Balance': 'Tilillä rahaa',
 				'Available': 'Käytettävissä',
 				'Help': 'Ohjeet',
-				'Instructions': 'Ohjeet',
+				'Instructions': 'Käyttöohjeet',
 				'What are usable funds?': 'Mitä tarkoittaa käyttövara?',
 				'Help Usable funds':
-					'Käyttövara on kuukauden suunniteltujen menojen jälkeen jäljelle jäävä raha, joka on käytettävissä muuhun kulutukseen tai säästämiseen.',
+					'Käyttövara on suunniteltujen menojen jälkeen jäljelle jäävä päivittäinen rahamäärä, joka on käytettävissä muuhun kulutukseen tai säästämiseen.',
 				'Help Homepage':
 					'Kotisivu: kun olet luonut budjetin ja lisännyt tilin saldon, kotisivulla näkyvät käyttövara ja tilin saldo. Voit muokata saldoa suoraan kotisivulla. Muista tarkistaa saldo säännöllisesti, jotta käyttövara pysyy ajan tasalla.\n' +
-					'Käyttövara: merkitse tulot ja menot Käyttövara-sivulle. Voit muokata ja poistaa niitä samassa paikassa.\n' +
-					'Budjetti: lisää suunnitellut tulot ja menot Budjetti-sivulle. Voit muokata ja poistaa niitä myöhemmin.\n' +
-					'Kirjanpito: näet toteutuneet, kuukausittaiset tulot ja menot.',
+					'Käyttövara: kirjaa tulot ja menot sitä mukaa, kun ne tapahtuvat. Voit muokata ja poistaa niitä samassa paikassa.\n' +
+					'Budjetti: lisää toistuvat erät sekä kertaluonteiset, isommat tapahtumat. Voit muokata ja poistaa niitä myöhemmin.\n' +
+					'Kirjanpito: näet toteutuneet tulot ja menot kuukausittain.',
 				'Close': 'Sulje',
 				'CLOSE': 'SULJE',
 				'SAVE': 'TALLENNA',
@@ -539,6 +555,8 @@ i18next
 				'2. instruction': 'Budjetin asettamisen jälkeen voit tarkastella käyttövaraa, kuukausittaista ja vuosittaista budjettia sekä muokata olemassa olevaa budjettia.',
 				'I have read the terms and conditions': 'Olen lukenut ja hyväksynyt käyttöehdot',
 				'Continue': 'Jatka',
+				'Balance saved!': 'Saldo tallennettu!',
+				'Budget setup next': 'Seuraavaksi lisätään budjetoituja tuloja ja menoja sekä asetetaan jakson pituus.',
 
 				// BUDGET & SUMMARY
 
@@ -552,6 +570,15 @@ i18next
 				// SETTINGS
 				'Language': 'Kieli',
 				'Timeframe': 'Jakso',
+				'Category manager': 'Kategorioiden hallinta',
+				'Delete category': 'Poista kategoria',
+				'Delete category confirmation':
+					'Poista {{category}}?',
+				'Category transactions will move to Other':
+					'Tämän kategorian tapahtumat siirretään Muu-kategoriaan.',
+				'No categories yet': 'Ei kategorioita',
+				'Failed to delete category': 'Kategorian poistaminen epäonnistui',
+				'Deleting': 'Poistetaan...',
 				'Start date': 'Jakson alku',
 				'Timeframe length': 'Jakson pituus',
 				'days': 'päivää',
