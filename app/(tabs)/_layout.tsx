@@ -73,7 +73,6 @@ export default function TabLayout() {
 					fontWeight: 'bold',
 					paddingBottom: 5,
 				},
-				
 			}}
 		>
 			{bottomNavOptions.map((page) => (

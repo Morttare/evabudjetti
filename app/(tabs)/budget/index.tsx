@@ -59,7 +59,7 @@ export default function YearsScreen() {
 
 	return (
 		<YStack flex={1} backgroundColor="$background">
-			<ScrollView 
+			<ScrollView
 				contentInsetAdjustmentBehavior="never"
 				contentContainerStyle={{ paddingBottom: 64 }}
 			>
@@ -209,18 +209,18 @@ export default function YearsScreen() {
 				pointerEvents="box-none"
 			>
 				<Button
-						width="60%"
-						backgroundColor="$primary200"
-						borderRadius={40}
-						height={50}
-						justifyContent="center"
-						alignSelf="center"
-						onPress={() => router.push('/budget_wizard')}
-					>
-						<SizableText fontWeight="bold" color="$white">
-							{t('Edit Budget')}
-						</SizableText>
-					</Button>
+					width="60%"
+					backgroundColor="$primary200"
+					borderRadius={40}
+					height={50}
+					justifyContent="center"
+					alignSelf="center"
+					onPress={() => router.push('/budget_wizard')}
+				>
+					<SizableText fontWeight="bold" color="$white">
+						{t('Edit Budget')}
+					</SizableText>
+				</Button>
 			</XStack>
 
 			{/* Native Modal to ensure backdrop covers root window (including top/bottom bars) */}
