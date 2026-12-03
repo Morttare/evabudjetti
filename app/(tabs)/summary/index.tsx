@@ -110,26 +110,13 @@ export default function YearsScreen() {
 
 	return (
 		<YStack flex={1} backgroundColor="$background">
-			<SizableText
-				width="100%"
-				paddingHorizontal="$4"
-				paddingTop="$3"
-				size="$9"
-				lineHeight="$11"
-				fontWeight="bold"
-				color="$primary100"
-				textAlign="center"
-			>
-				{t('Summary')}
-			</SizableText>
-
 			<ScrollView contentInsetAdjustmentBehavior="never">
 				<YStack padding="$4" gap="$3">
 					{/* Centered Year Dropdown Trigger Button */}
 					<XStack justifyContent="center" width="100%">
 						<Button
 							width="60%"
-							height={55}
+							height={50}
 							backgroundColor="white"
 							borderColor="$primary100"
 							borderWidth={1}

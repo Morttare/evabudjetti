@@ -59,26 +59,16 @@ export default function YearsScreen() {
 
 	return (
 		<YStack flex={1} backgroundColor="$background">
-			<SizableText
-				width="100%"
-				paddingHorizontal="$4"
-				paddingTop="$3"
-				size="$9"
-				lineHeight="$11"
-				fontWeight="bold"
-				color="$primary100"
-				textAlign="center"
+			<ScrollView
+				contentInsetAdjustmentBehavior="never"
+				contentContainerStyle={{ paddingBottom: 64 }}
 			>
-				{t('Budget')}
-			</SizableText>
-
-			<ScrollView contentInsetAdjustmentBehavior="never">
 				<YStack padding="$4" gap="$3">
 					{/* Centered Year Dropdown Trigger Button */}
 					<XStack justifyContent="center" width="100%">
 						<Button
 							width="60%"
-							height={55}
+							height={50}
 							backgroundColor="white"
 							borderColor="$primary100"
 							borderWidth={1}
@@ -207,22 +197,31 @@ export default function YearsScreen() {
 							</XStack>
 						))}
 					</YStack>
-
-					<Button
-						width="60%"
-						backgroundColor="$primary200"
-						borderRadius={40}
-						height={50}
-						justifyContent="center"
-						alignSelf="center"
-						onPress={() => router.push('/budget_wizard')}
-					>
-						<SizableText fontWeight="bold" color="$white">
-							{t('Edit Budget')}
-						</SizableText>
-					</Button>
 				</YStack>
 			</ScrollView>
+
+			<XStack
+				position="absolute"
+				bottom={16}
+				left={0}
+				right={0}
+				justifyContent="center"
+				pointerEvents="box-none"
+			>
+				<Button
+					width="60%"
+					backgroundColor="$primary200"
+					borderRadius={40}
+					height={50}
+					justifyContent="center"
+					alignSelf="center"
+					onPress={() => router.push('/budget_wizard')}
+				>
+					<SizableText fontWeight="bold" color="$white">
+						{t('Edit Budget')}
+					</SizableText>
+				</Button>
+			</XStack>
 
 			{/* Native Modal to ensure backdrop covers root window (including top/bottom bars) */}
 			<Modal
